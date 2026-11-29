@@ -3092,17 +3092,11 @@ private fun StreamXApp(
                         WearOsScreen(contentPadding = listPadding)
                     } else if (key == "listen_together") {
                         ListenTogetherScreen(
-                            signedIn = signedIn,
                             inviteCode = activeJamInviteCode,
                             inviteServer = activeJamInviteServer,
                             onInviteHandled = {
                                 activeJamInviteCode = null
                                 activeJamInviteServer = null
-                            },
-                            onSignIn = {
-                                showListenTogether = false
-                                showSettings = false
-                                if (SourceRegistry.catalogue.value in listOf(SourceKind.STREAMX, SourceKind.CLOUDSTREAM)) onOpenStreamXSetup() else webSession = WebSessionMode.SIGN_IN
                             },
                             contentPadding = listPadding,
                             onEditServer = { editingPartyServer = true },
@@ -3835,17 +3829,11 @@ private fun StreamXApp(
                             color = MaterialTheme.colorScheme.background,
                         ) {
                             ListenTogetherScreen(
-                                signedIn = signedIn,
                                 inviteCode = activeJamInviteCode,
                                 inviteServer = activeJamInviteServer,
                                 onInviteHandled = {
                                     activeJamInviteCode = null
                                     activeJamInviteServer = null
-                                },
-                                onSignIn = {
-                                    settingsSubScreen = null
-                                    showSettings = false
-                                    if (SourceRegistry.catalogue.value in listOf(SourceKind.STREAMX, SourceKind.CLOUDSTREAM)) onOpenStreamXSetup() else webSession = WebSessionMode.SIGN_IN
                                 },
                                 contentPadding = listPadding,
                                 onEditServer = { editingPartyServer = true },
